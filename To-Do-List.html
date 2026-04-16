@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+<style>
+
+  body {
+    background-color: aliceblue;
+    text-align: center;
+    margin-top: 250px;
+    font-family: Arial;
+  }
+  .container {
+    width: 300px;
+    margin:auto;
+    padding: 15px;
+    border: 2px solid goldenrod;
+    box-shadow: 2px 2px 10px grey;
+  }
+
+  button {
+    background-color: white;
+    color: black;
+    padding: 4px;
+    cursor:cursor;
+  }
+ /* button style*/
+  button:hover {
+    background-color:black;
+    color:whitesmoke;
+  }
+  .completed {
+  text-decoration: line-through;
+}
+
+</style>
+</head>
+<body>
+    <h1>TO - DO - LIST</h1>
+
+    <div class="container">
+        
+    <input type="text" id="taskInput" placeholder="Enter a Task">
+
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+<script>
+  let count = 1;
+
+  document.getElementById("addBtn").onclick = function() {
+
+    let input = document.getElementById("taskInput");
+    let task = input.value;
+
+    if (task === "") {
+      alert("Enter a task");
+      return;
+    }
+
+    let li = document.createElement("li");
+
+    li.style.display = "flex";
+    li.style.justifyContent = "space-between";
+    li.style.alignItems = "center";
+
+    li.textContent = "Task " + count + ": " + task;
+
+    count++;
+
+    li.onclick = function() {
+      li.classList.toggle("completed");
+    };
+
+    let btn = document.createElement("button");
+    btn.textContent = "X";
+
+    btn.onclick = function(e) {
+      e.stopPropagation();
+      li.remove();
+      updateNumbers();
+    };
+
+    li.appendChild(btn);
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+  };
+
+  function updateNumbers() {
+    let list = document.getElementById("taskList").children;
+
+    for (let i = 0; i < list.length; i++) {
+      let text = list[i].textContent.split(": ")[1]; 
+      list[i].childNodes[0].nodeValue = "Task " + (i + 1) + ": " + text;
+    }
+
+    count = list.length + 1; 
+  }
+</script>
+</div>
+</body>
+</html>
